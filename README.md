@@ -93,13 +93,33 @@ kanbun will tail the most recent transcript in the session drawer.
 ## Quick start
 
 ```bash
-git clone <this repo>
-cd kanbun
+git clone https://github.com/teamkit-ai/kanbun ~/kanbun
+cd ~/kanbun
 bun install
 cp .env.example .env.local   # edit if your DB lives somewhere non-default
 bun run dev
 open http://localhost:5177
 ```
+
+## Set it up with Claude Code
+
+Open Claude Code in any directory and paste this prompt — it'll handle the
+clone, env wiring, and first launch:
+
+> Set up kanbun (live race-board UI for autonomous coding agents) on this
+> machine:
+>
+> 1. Clone https://github.com/teamkit-ai/kanbun into `~/kanbun`.
+> 2. Verify [Bun](https://bun.sh) is installed; install it if not.
+> 3. Run `bun install` in the cloned directory.
+> 4. Find my workflow database — check `~/.archon/archon.db` first (Archon's
+>    default). If it doesn't exist, ask me where the SQLite DB lives or point
+>    me at https://github.com/coleam00/Archon to set Archon up first.
+> 5. Copy `.env.example` to `.env.local` and set `ARCHON_DB` if the DB isn't
+>    at the default path. Ask me whether I want to set up the optional Jira
+>    pane (`JIRA_URL` / `JIRA_EMAIL` / `JIRA_API_TOKEN`) — skip if I say no.
+> 6. Start it with `bun run dev` in the background and tell me the URL
+>    (defaults to http://localhost:5177).
 
 ## Configuration
 
