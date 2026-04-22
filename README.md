@@ -10,6 +10,8 @@ Click any card → a drawer slides open with the linked Jira card on one side an
 
 Built with [Bun](https://bun.sh) + React + [Vaul](https://vaul.emilkowal.ski). ~1k lines, no build step, no framework.
 
+> **Pairs with [Archon](https://github.com/coleam00/Archon).** kanbun is just the UI — you need a harness like Archon to actually run the agents and populate the workflow database that kanbun reads from. Any harness that writes to the [schema below](#expected-sqlite-schema) will work, but Archon is what we built it against.
+
 ![kanbun race-board](docs/screenshot.png)
 
 ## What it does
@@ -36,9 +38,9 @@ Kanban + Bun. Also it sounds nice.
 ## The harness
 
 kanbun is **just the UI**. It expects another process to populate a SQLite
-DB with workflow run + event rows. The author uses an internal harness
-called Archon for this, but anything that can write to the schema below
-will work.
+DB with workflow run + event rows. We use [Archon](https://github.com/coleam00/Archon)
+for this — the schema kanbun reads matches what Archon writes out of the
+box. Any other harness that can write to the schema below will work too.
 
 ### Expected SQLite schema
 

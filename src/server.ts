@@ -2,6 +2,7 @@ import index from "../public/index.html";
 import { config } from "./config.ts";
 import { closeDb, getDb } from "./db/index.ts";
 import { handleClaude } from "./routes/claude.ts";
+import { handleConfig } from "./routes/config.ts";
 import { handleJira } from "./routes/jira.ts";
 import { handleSession } from "./routes/session.ts";
 import { handleSnapshot } from "./routes/snapshot.ts";
@@ -15,6 +16,7 @@ const server = Bun.serve({
   development: process.env.NODE_ENV !== "production",
   routes: {
     "/": index,
+    "/api/config": () => handleConfig(),
     "/api/snapshot": () => handleSnapshot(),
     "/api/stream": (req) => handleStream(req),
     "/api/jira/:card": (req) => handleJira(req),
@@ -34,7 +36,7 @@ const server = Bun.serve({
 
 console.log(`kanbun → http://localhost:${server.port}`);
 console.log(`  archon db: ${config.dbPath}`);
-console.log(`  jira env:  ${config.jiraEnvFile}`);
+console.log(`  jira env:  ${config.jiraEnvFile ?? "(not configured)"}`);
 console.log(`  poll: ${config.pollMs}ms · limit: ${config.runLimit} runs`);
 
 for (const sig of ["SIGINT", "SIGTERM"] as const) {

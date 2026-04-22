@@ -248,11 +248,14 @@ html, body {
 }
 .k-close:hover { color: #ccc; }
 
-/* 2-pane split: Jira left, Claude right */
+/* 2-pane split: Jira left, Claude right. Collapses to single column when Jira is disabled. */
 .k-split {
   flex: 1; min-height: 0;
   display: grid;
   grid-template-columns: minmax(360px, 1fr) minmax(0, 1.6fr);
+}
+.k-split.k-split--single {
+  grid-template-columns: 1fr;
 }
 .k-split-pane {
   display: flex; flex-direction: column;

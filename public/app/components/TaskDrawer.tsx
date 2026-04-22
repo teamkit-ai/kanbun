@@ -1,6 +1,7 @@
 import { Drawer } from "vaul";
 import { ClaudePane } from "./ClaudePane.tsx";
 import { JiraPane } from "./JiraPane.tsx";
+import { useConfig } from "../hooks/useConfig.ts";
 import type { Racer } from "../lib/types.ts";
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
 
 export function TaskDrawer({ racer, onClose }: Props) {
   const open = racer !== null;
+  const config = useConfig();
+  const showJira = config?.jiraEnabled ?? false;
 
   return (
     <Drawer.Root
@@ -45,13 +48,15 @@ export function TaskDrawer({ racer, onClose }: Props) {
                 </div>
               </header>
 
-              <div className="k-split">
-                <section className="k-split-pane k-pane-left">
-                  <div className="k-pane-label">Jira</div>
-                  <div className="k-pane-body">
-                    <JiraPane cardId={racer.card} />
-                  </div>
-                </section>
+              <div className={showJira ? "k-split" : "k-split k-split--single"}>
+                {showJira && (
+                  <section className="k-split-pane k-pane-left">
+                    <div className="k-pane-label">Jira</div>
+                    <div className="k-pane-body">
+                      <JiraPane cardId={racer.card} />
+                    </div>
+                  </section>
+                )}
                 <section className="k-split-pane k-pane-right">
                   <div className="k-pane-label">Claude Code · live session</div>
                   <div className="k-pane-body">

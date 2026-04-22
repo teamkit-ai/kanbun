@@ -1,4 +1,5 @@
 import { handleClaude } from "./claude.ts";
+import { handleConfig } from "./config.ts";
 import { handleJira } from "./jira.ts";
 import { handleSession } from "./session.ts";
 import { handleSnapshot } from "./snapshot.ts";
@@ -8,6 +9,7 @@ export function route(req: Request): Response | Promise<Response> {
   const url = new URL(req.url);
   const p = url.pathname;
 
+  if (p === "/api/config") return handleConfig();
   if (p === "/api/snapshot") return handleSnapshot();
   if (p === "/api/stream") return handleStream(req);
   if (p.startsWith("/api/jira/")) return handleJira(req);
