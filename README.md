@@ -119,8 +119,8 @@ full list and defaults):
 | `JIRA_URL` / `JIRA_EMAIL` / `JIRA_API_TOKEN` | — | Direct Jira creds (or…)            |
 | `JIRA_ENV_FILE`        | _(unset)_                        | Path to a dotenv file with the three above  |
 
-If no Jira creds are present, the Jira pane shows an error but the rest of
-the board works fine.
+If no Jira creds are present, the Jira pane is hidden entirely and the
+drawer shows just the Claude Code session at full width.
 
 ## Layout
 
